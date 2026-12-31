@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180f2e">
+<title>Our Little Chapter ♡</title>
+<style>
+:root{--pink:#ff9fc9;--lav:#c6a7ff;--ink:#fff7ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 20% 15%,#54316e 0,transparent 32%),radial-gradient(circle at 80% 70%,#3d286b 0,transparent 35%),linear-gradient(145deg,#100b24,#21133d 55%,#100b24);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(transparent,#000)}
+main{width:min(94%,720px);margin:auto;padding:34px 0 60px;text-align:center;position:relative}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#e4c9ff}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.2rem,8vw,4.4rem);line-height:1.05;margin:12px 0;color:#ffe0f0;text-shadow:0 0 28px #e99bff77}
+.sub{color:#e5d8f5;line-height:1.7;margin:0 auto 28px;max-width:480px}
+.scene{height:310px;display:grid;place-items:center;perspective:1000px;margin:5px auto 16px}
+.envelope{width:min(78vw,340px);height:215px;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 25px 25px #0007);cursor:pointer}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#d77aa9,#9c5ca7);border-radius:12px;z-index:1}
+.letter{position:absolute;left:7%;width:86%;height:190px;bottom:8px;border-radius:10px;background:linear-gradient(160deg,#fff9ff,#f4dff5);color:#70466e;padding:22px 15px;z-index:2;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 18px #31143b55}
+.letter strong{display:block;font:1.5rem Georgia,serif;color:#a64f88;margin:10px 0}
+.env-front{position:absolute;inset:0;z-index:4;background:linear-gradient(145deg,#e99ac0,#b76baf);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:12px}
+.flap{position:absolute;inset:0 0 auto;height:62%;z-index:5;background:linear-gradient(145deg,#f4b4d0,#c77bb9);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s ease;filter:brightness(1.02)}
+.seal{position:absolute;z-index:6;left:50%;top:57%;transform:translate(-50%,-50%);font-size:2rem;text-shadow:0 2px 8px #813b6a}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-145px);transition-delay:.25s}
+.hint{font-size:.9rem;color:#e6c9f0}
+button{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#ffacd0,#c6a7ff);color:#351b45;font-weight:750;font-size:1rem;box-shadow:0 8px 24px #d78ac955;cursor:pointer;margin:7px}
+button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff45;box-shadow:none}
+.panel{margin:28px auto 0;text-align:left;padding:22px;border:1px solid #ffffff2c;background:#ffffff0d;backdrop-filter:blur(10px);border-radius:22px;display:none}
+.panel.show{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel h2{text-align:center;color:#ffd6ec;font-family:Georgia,serif;font-weight:500}
+.question{margin:18px 0}
+label{display:block;margin-bottom:8px;color:#f5dff2}
+textarea{width:100%;min-height:76px;border:1px solid #ffffff40;border-radius:12px;background:#160e2caa;color:white;padding:12px;font:inherit;resize:vertical}
+textarea::placeholder{color:#bca9c9}
+.note{font-size:.8rem;color:#cdbbd9;line-height:1.6}
+.music{margin-top:25px;padding:16px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff0b}
+input[type=file]{max-width:100%;color:#e8d9f3}
+footer{margin-top:30px;color:#cbb5d8;font-size:.85rem}
+.heart{position:fixed;bottom:-30px;opacity:0;animation:float 8s linear infinite;pointer-events:none}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">A little surprise for you · 2027</div>
+  <h1>Our Little Chapter ♡</h1>
+  <p class="sub">ปีใหม่กำลังเริ่มต้นขึ้นแล้ว<br>เราเลยมีอะไรเล็ก ๆ อยากให้เธอได้เปิดดู</p>
+
+  <div class="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="เปิดซองจดหมาย">
+      <div class="env-back"></div>
+      <div class="letter"><span>To someone special</span><strong>Happy New Year</strong><span>May 2027 be kind to you ♡</span></div>
+      <div class="env-front"></div><div class="flap"></div><div class="seal">♡</div>
+    </div>
+  </div>
+  <p class="hint">แตะซองจดหมายเพื่อเปิดความลับเล็ก ๆ</p>
+  <button id="openBtn">เปิดจดหมาย 💌</button>
+
+  <section class="panel" id="panel">
+    <h2>Happy New Year 2027 ✨</h2>
+    <p style="text-align:center;color:#e8d6ef">มีคำถามเล็ก ๆ อยากชวนเธอตอบด้วยตัวเองนะ</p>
+    <div class="question"><label>1. ตั้งแต่เราเริ่มคุยกันมา เธอรู้สึกยังไงกับเราบ้าง?</label><textarea placeholder="พิมพ์คำตอบตรงนี้..."></textarea></div>
+    <div class="question"><label>2. มีช่วงเวลาไหนที่เราคุยกันแล้วทำให้เธอยิ้มได้เป็นพิเศษไหม?</label><textarea placeholder="พิมพ์คำตอบตรงนี้..."></textarea></div>
+    <div class="question"><label>3. มีอะไรเกี่ยวกับเราที่เธออยากรู้ แต่ยังไม่กล้าถามไหม?</label><textarea placeholder="พิมพ์คำตอบตรงนี้..."></textarea></div>
+    <div class="question"><label>4. ในปี 2027 เธออยากให้เราสองคนเป็นแบบไหน?</label><textarea placeholder="พิมพ์คำตอบตรงนี้..."></textarea></div>
+    <div class="question"><label>5. ถ้าตอนนี้มีอะไรอยากบอกเรา เธออยากบอกว่าอะไร?</label><textarea placeholder="พิมพ์คำตอบตรงนี้..."></textarea></div>
+    <button id="saveBtn">บันทึกคำตอบในเครื่องนี้ ♡</button>
+    <p class="note">หมายเหตุ: คำตอบจะถูกบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ไม่ได้ส่งกลับไปหาเจ้าของเว็บโดยอัตโนมัติ</p>
+  </section>
+
+  <div class="music">
+    <strong>เลือกเพลงประกอบของเรา 🎵</strong>
+    <p class="note">เลือกไฟล์เพลงจากอุปกรณ์เพื่อเปิดฟังขณะอ่านจดหมาย</p>
+    <input type="file" id="musicFile" accept="audio/*">
+    <audio id="audio" controls style="display:none;width:100%;margin-top:12px"></audio>
+  </div>
+  <footer>Made with a little sparkle and a lot of good wishes ♡</footer>
+</main>
+<script>
+const envelope=document.getElementById('envelope'), panel=document.getElementById('panel');
+function openLetter(){envelope.classList.add('open');panel.classList.add('show');}
+document.getElementById('openBtn').addEventListener('click',openLetter);
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+document.getElementById('saveBtn').addEventListener('click',()=>{
+ const answers=[...panel.querySelectorAll('textarea')].map(x=>x.value);
+ try{localStorage.setItem('ourLittleChapterAnswers',JSON.stringify(answers));alert('บันทึกคำตอบไว้ในอุปกรณ์นี้แล้ว ♡');}
+ catch(e){alert('อุปกรณ์นี้ไม่สามารถบันทึกคำตอบได้');}
+});
+document.getElementById('musicFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const audio=document.getElementById('audio');audio.src=URL.createObjectURL(file);audio.style.display='block';audio.play().catch(()=>{});
+});
+for(let i=0;i<12;i++){const h=document.createElement('div');h.className='heart';h.textContent='♡';h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*8)+'s';h.style.fontSize=(14+Math.random()*18)+'px';document.body.appendChild(h);}
+</script>
+</body>
+</html>
